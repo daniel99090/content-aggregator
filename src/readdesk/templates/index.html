@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReadDesk — Your reading workspace</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead"><a href="/" class="brand"><span class="brand-mark">R</span>ReadDesk<span class="brand-note">YOUR READING WORKSPACE</span></a>
+    <span class="local-badge">SELF-HOSTED / LOCAL</span></header>
+  <div class="workspace">
+    <aside>
+      <p class="eyebrow">YOUR LIBRARY</p>
+      <nav class="views" aria-label="Reading view">
+        <button type="button" data-view="unread" aria-pressed="true" class="active"><span>Unread</span><strong id="unread-count">—</strong></button>
+        <button type="button" data-view="all" aria-pressed="false"><span>All articles</span><strong id="article-count">—</strong></button>
+        <button type="button" data-view="saved" aria-pressed="false"><span>Saved for later</span><strong id="saved-count">—</strong></button>
+      </nav>
+      <div class="sidebar-heading"><p class="eyebrow">SOURCES</p><span id="feed-count" class="muted"></span></div>
+      <div id="sources" class="sources"></div>
+      <details class="add-source"><summary>Add a source</summary>
+        <form id="source-form">
+          <label for="source-name">Name</label><input id="source-name" name="name" required maxlength="120" placeholder="A publication you follow">
+          <label for="source-url">RSS or Atom URL</label><input id="source-url" name="url" type="url" required maxlength="2048" placeholder="https://example.com/feed.xml">
+          <label for="source-category">Category</label><input id="source-category" name="category" maxlength="40" placeholder="Technology">
+          <button type="submit" class="primary">Add source</button>
+          <p class="small muted">Add the feed URL directly. New sources are fetched when you refresh them or run the optional worker.</p>
+        </form>
+      </details>
+    </aside>
+    <main>
+      <div class="intro"><div><p class="eyebrow">A LITTLE LESS NOISE</p><h1>Your next good read.</h1><p class="muted">Follow sources you trust. Keep the articles that matter.</p></div>
+        <button id="reload" class="secondary" type="button">Reload library</button></div>
+      <p id="message" class="message" role="status" aria-live="polite">Loading your library…</p>
+      <section class="toolbar" aria-label="Article filters">
+        <form id="search-form" class="search"><label class="sr-only" for="search">Search articles</label><input id="search" type="search" maxlength="100" placeholder="Search titles and summaries…"><button type="submit" class="secondary">Search</button></form>
+        <div class="source-filter"><label class="sr-only" for="feed-filter">Filter source</label><select id="feed-filter"><option value="">All sources</option></select><button id="refresh-source" class="primary" type="button">Refresh source</button></div>
+      </section>
+      <div class="reading-heading"><h2 id="view-title">Unread articles</h2><span id="page-label" class="muted small"></span></div>
+      <section id="articles" class="articles" aria-label="Articles"></section>
+      <div class="pagination"><button id="previous" class="secondary" type="button">Previous</button><button id="next" class="secondary" type="button">Next</button></div>
+      <section id="history-panel" class="history" hidden>
+        <div class="reading-heading"><h2 id="history-title">Refresh history</h2><button id="history-close" class="secondary" type="button">Close</button></div>
+        <p class="small muted">Latest 20 refreshes. Older runs are available through the paginated API.</p>
+        <div class="table-scroll"><table><thead><tr><th>Finished</th><th>Result</th><th>Added / updated / skipped</th><th>Details</th></tr></thead><tbody id="history"></tbody></table></div>
+      </section>
+      <footer>ReadDesk · Flask / SQLAlchemy / RSS &amp; Atom · Starter v0.1</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+name: content-aggregator
+
+services:
+  database:
+    image: postgres:19.0
+    environment:
+      POSTGRES_DB: readdesk
+      POSTGRES_USER: reader
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-reader-local-dev}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reader -d readdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${APP_PORT:-8081}:8000"
+    environment: &database-settings
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_NAME: readdesk
+      DB_USER: reader
+      DB_PASSWORD: ${DB_PASSWORD:-reader-local-dev}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-900}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  worker:
+    profiles: [worker]
+    build:
+      context: .
+      target: runtime
+    command: ["python", "-m", "readdesk", "worker"]
+    environment: *database-settings
+    depends_on:
+      app:
+        condition: service_healthy
+
+  test-database:
+    profiles: [test]
+    image: postgres:19.0
+    environment:
+      POSTGRES_DB: readdesk_test
+      POSTGRES_USER: reader_test
+      POSTGRES_PASSWORD: test-only
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reader_test -d readdesk_test"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    environment:
+      TEST_DATABASE_URL: postgresql+pg8000://reader_test:test-only@test-database:5432/readdesk_test
+    depends_on:
+      test-database:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

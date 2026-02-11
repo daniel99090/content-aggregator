@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>ReadDesk sample feed</title>
+  <link>https://example.com/</link>
+  <description>Original sample articles bundled with ReadDesk. No external fetch required.</description>
+  <item><title>Welcome to your reading workspace</title>
+    <link>https://example.com/readdesk/welcome</link><guid>demo-welcome</guid>
+    <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate><author>ReadDesk Demo</author>
+    <description><![CDATA[<p>This is an original sample article. Add a public RSS or Atom feed, refresh it, and organize articles in one local workspace.</p>]]></description></item>
+  <item><title>Why refreshes should not create duplicates</title>
+    <link>https://example.com/readdesk/deduplication?utm_source=demo</link><guid>demo-dedupe</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate><author>ReadDesk Demo</author>
+    <description>ReadDesk normalizes article URLs and deduplicates entries within each source. Refreshing the demo feed preserves your read and saved flags.</description></item>
+  <item><title>A pipeline with a visible history</title>
+    <link>https://example.com/readdesk/pipeline</link><guid>demo-pipeline</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate><author>ReadDesk Demo</author>
+    <description>Source refreshes record success, not-modified responses and failures. Inspect source history to understand when content was checked.</description></item>
+  <item><title>Try the reading controls</title>
+    <link>https://example.com/readdesk/reading</link><guid>demo-reading</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate><author>ReadDesk Demo</author>
+    <description>Save an article for later, mark another read, switch filters, and search for a phrase. These samples demonstrate the app without quoting a real publisher.</description></item>
+</channel></rss>
